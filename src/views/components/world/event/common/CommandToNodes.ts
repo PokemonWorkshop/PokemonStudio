@@ -7,6 +7,7 @@ import { PlaySoundCommand } from '../commands/nodes/audioCommands/PlaySoundComma
 import { RestoreBackgroundSoundsCommand } from '../commands/nodes/audioCommands/RestoreBackgroundSoundsCommand';
 import { StopSoundsCommand } from '../commands/nodes/audioCommands/StopSoundsCommand';
 import { StopEventExecutionCommand } from '../commands/nodes/flowControlCommands/StopEventExecutionCommand';
+import { WaitCommand } from '../commands/nodes/flowControlCommands/WaitCommand';
 import { ManageAccessMainMenuCommand } from '../commands/nodes/gameInterfaceCommands/ManageAccessMainMenuCommand';
 import { ReturnToTitleScreenCommand } from '../commands/nodes/gameInterfaceCommands/ReturnToTitleScreenCommand';
 import { ShowChoiceCommand } from '../commands/nodes/messageCommands/ShowChoiceCommand';
@@ -33,7 +34,7 @@ export const CommandToNodes: Record<StudioEventCommandType | 'shadow_node', (pro
   exit_loop: DefaultCommand,
   manage_conditions: DefaultCommand,
   go_to: DefaultCommand,
-  wait_for_set_time: DefaultCommand,
+  wait_for_set_time: WaitCommand,
   stop_event_execution: StopEventExecutionCommand,
   call_event: DefaultCommand,
   trigger_event: DefaultCommand,
