@@ -184,8 +184,8 @@ const convertPlaySoundCommand = (_: StudioEvent, channel: AudioChannel, params: 
 // RMXP command 106
 const convertWaitCommand = (_: StudioEvent, params: unknown[]): StudioEventCommandWait => {
   const waitDurationFrames = (params[0] as number) ?? 1;
-  // On RMXP, 20 frames = 1 second
-  const waitDuration = Math.trunc((waitDurationFrames / 20) * 1000) / 1000;
+  // On RMXP, 30 frames = 1 second
+  const waitDuration = Math.trunc((waitDurationFrames / 30) * 1000) / 1000;
   return {
     type: 'wait_for_set_time',
     connections: {},
