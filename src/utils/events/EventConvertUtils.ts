@@ -5,6 +5,7 @@ import { StudioEventCommandStopSounds } from '@modelEntities/event/audioCommands
 import { StudioEventCommand } from '@modelEntities/event/command';
 import { Appearance, EventAppearance, LinkParameter, MapEventLink, StudioEvent } from '@modelEntities/event/event';
 import type { StudioEventCommandStopEventExecution } from '@modelEntities/event/flowControlCommands/stopEventExecution';
+import type { StudioEventCommandWait } from '@modelEntities/event/flowControlCommands/wait';
 import { AudioChannel, CommandId } from '@modelEntities/event/globalCommand';
 import { StudioEventCommandWaitMovementCompletion } from '@modelEntities/event/movementCommands/waitMovementCompletion';
 import { StudioEventCommandInsertScript } from '@modelEntities/event/scriptCommands/insertScript';
@@ -180,6 +181,19 @@ const convertPlaySoundCommand = (_: StudioEvent, channel: AudioChannel, params: 
   };
 };
 
+// RMXP command 106
+const convertWaitCommand = (_: StudioEvent, params: unknown[]): StudioEventCommandWait => {
+  const waitDurationFrames = (params[0] as number) ?? 1;
+  // On RMXP, 30 frames = 1 second
+  const waitDuration = Math.trunc((waitDurationFrames / 30) * 1000) / 1000;
+  return {
+    type: 'wait_for_set_time',
+    connections: {},
+    studioData: { x: 0, y: 0, comments: [] },
+    waitDuration,
+  };
+};
+
 // RMXP command 115
 const convertStopEventExecutionCommand = (): StudioEventCommandStopEventExecution => ({
   type: 'stop_event_execution',
@@ -284,6 +298,7 @@ const convertInsertScriptMultilineCommand = (_: StudioEvent, params: unknown[], 
 };
 
 const RMXPCommandToStudioCommand: Record<number, (event: StudioEvent, params: unknown[]) => StudioEventCommand> = {
+  106: convertWaitCommand,
   115: convertStopEventExecutionCommand,
   210: convertWaitMovementCompletionCommand,
   241: convertPlaySoundCommandBGM,

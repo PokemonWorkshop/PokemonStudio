@@ -34,9 +34,11 @@ Go to label lets users jump to a label, a point that users mark anywhere in the 
 
 ## Wait for duration
 
-> 🚧 **This instruction is still being explored.**
-
 Wait for duration lets users pause a sequence for a given number of seconds.
+
+| Parameter    | Description                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| WaitDuration | The duration of the pause, in seconds. It must be a positive number and can be fractional, down to the millisecond (0.001). |
 
 ## Stop event execution
 
