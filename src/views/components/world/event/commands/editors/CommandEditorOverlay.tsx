@@ -11,6 +11,7 @@ import { RestoreBackgroundSoundsEditor } from './audioCommands/RestoreBackground
 import { StopSoundsEditor } from './audioCommands/stopSoundsEditor';
 import { DefaultEditor } from './DefaultEditor';
 import { StopEventExecutionEditor } from './flowControlCommands/StopEventExecutionEditor';
+import { WaitEditor } from './flowControlCommands/WaitEditor';
 import { ManageAccessMainMenuEditor } from './gameInterfaceCommands/ManageAccessMainMenuEditor';
 import { ReturnToTitleScreenEditor } from './gameInterfaceCommands/ReturnToTitleScreenEditor';
 import { ShowChoiceEditor } from './messageCommands/ShowChoiceEditor';
@@ -48,7 +49,9 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'exit_loop':
       case 'manage_conditions':
       case 'go_to':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'wait_for_set_time':
+        return <WaitEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'call_event':
       case 'trigger_event':
       case 'change_event_parameters':

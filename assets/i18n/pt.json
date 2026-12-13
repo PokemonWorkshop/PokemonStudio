@@ -1891,6 +1891,7 @@
   "event_command_manage_conditions": "Gerenciar condições",
   "event_command_go_to": "Ir para",
   "event_command_wait_for_set_time": "Esperar por um tempo determinado",
+  "event_command_wait_for_set_time_duration": "Duração",
   "event_command_stop_event_execution": "Parar execução do evento",
   "event_command_call_event": "Chamar um evento",
   "event_command_trigger_event": "Acionar um evento",

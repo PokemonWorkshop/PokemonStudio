@@ -39,6 +39,8 @@ export const createWaitMovementCompletionCommand = () => {
   };
 };
 
+export const createWaitCommand = () => ({ waitDuration: 1 });
+
 export const createOpenSaveMenuCommand = () => ({});
 export const createManageAccessSaveMenuCommand = () => ({ action: 'enable' });
 
@@ -84,7 +86,7 @@ export const EventCommandCreation: Record<StudioEventCommandType, (event: Studio
     exit_loop: dummy,
     manage_conditions: dummy,
     go_to: dummy,
-    wait_for_set_time: dummy,
+    wait_for_set_time: createWaitCommand,
     stop_event_execution: createStopEventExecutionCommand,
     call_event: dummy,
     trigger_event: dummy,
