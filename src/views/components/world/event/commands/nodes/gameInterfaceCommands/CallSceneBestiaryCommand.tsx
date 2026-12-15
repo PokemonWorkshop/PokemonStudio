@@ -125,6 +125,7 @@ export const CallSceneBestiaryCommand = ({ id, data: { dialogsRef, command, comm
               value={form}
               notFoundLabel={t('form_deleted')}
               defaultValue={undefined}
+              data-input-type="number"
               onChange={setForm}
             />
           </>
