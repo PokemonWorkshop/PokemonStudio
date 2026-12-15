@@ -61,7 +61,8 @@ export const CallSceneBestiaryCommand = ({ id, data: { dialogsRef, command, comm
         value: String(data.form),
         label: `${getCreatureFormName(data)} (n°${data.form})`,
       })),
-    [dbSymbol, state, getCreatureFormName],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [dbSymbol],
   );
 
   const hasError =
@@ -119,12 +120,10 @@ export const CallSceneBestiaryCommand = ({ id, data: { dialogsRef, command, comm
             />
             <Select
               name="form"
-              key={dbSymbol}
               label={t('form')}
               options={formOptions}
               value={form}
               notFoundLabel={t('form_deleted')}
-              data-input-type="number"
               defaultValue={undefined}
               onChange={setForm}
             />
