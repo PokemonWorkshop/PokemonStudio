@@ -39,6 +39,7 @@ Use an already implemented command in the same category as a reference
     - `### Parameters` table (`| Parameter | Description |`) listing each parameter, its modes/conditions and default value; or the sentence "<Title> has no parameters, and its node has no body." when there is none.
     - `### Node` with "From top to bottom, the node's body holds:" and a numbered list.
     - If the command was listed as "still being explored" (🚧) or in `## Ideas`, replace that entry. Written in English.
+    - Do not document the RMXP conversion (neither in parameters nor in the node description): the docs describe only the instruction as seen by users in Studio.
 12. **RMXP conversion (ask the user first)** – some commands must be converted from RMXP events, others not. **Always ask the user (ask_user) whether a conversion is needed** before implementing it. If yes, in `utils/events/EventConvertUtils.ts`:
     - Add `convert<Name>Command` returning `{ type, connections: {}, studioData: { x: 0, y: 0, comments: [] }, ...create<Name>Command() }`, with a `// RMXP command <code>` comment (see `convertWaitMovementCompletionCommand`).
     - Read the RMXP parameters from `params` when needed (see `convertWaitCommand`).
