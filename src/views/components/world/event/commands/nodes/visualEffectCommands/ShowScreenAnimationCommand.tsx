@@ -1,4 +1,4 @@
-import { Input as StyledInput } from '@components/inputs';
+import { Input as StyledInput, InputWithLeftLabelContainer, Label, Toggle } from '@components/inputs';
 import { InputFormContainer as BaseInputFormContainer } from '@components/inputs/InputContainer';
 import type { StudioEventCommandData } from '@modelEntities/event/command';
 import {
@@ -36,7 +36,8 @@ const ParameterGroup = styled.fieldset`
 
 export const ShowScreenAnimationCommand = ({ id, data: { dialogsRef, command, comments }, selected }: CommandNodeProps) => {
   const { CommandNode, updateCommand } = useCommandNode<StudioEventCommandShowScreenAnimation>(id);
-  const { type: commandType, kind } = command as StudioEventCommandData<StudioEventCommandShowScreenAnimation>;
+  const { type: commandType, kind, duration: savedDuration, waitForCompletion: savedWaitForCompletion } =
+    command as StudioEventCommandData<StudioEventCommandShowScreenAnimation>;
   const { t } = useTranslation();
 
   const commandDataForForm = useMemo(
@@ -46,9 +47,10 @@ export const ShowScreenAnimationCommand = ({ id, data: { dialogsRef, command, co
       alpha: kind.mode === 'flash' ? kind.color.alpha : DEFAULT_SCREEN_FLASH.alpha,
       power: kind.mode === 'shake' ? kind.power : DEFAULT_SCREEN_SHAKE.power,
       speed: kind.mode === 'shake' ? kind.speed : DEFAULT_SCREEN_SHAKE.speed,
-      duration: kind.duration,
+      duration: savedDuration,
+      waitForCompletion: savedWaitForCompletion,
     }),
-    [kind],
+    [kind, savedDuration, savedWaitForCompletion],
   );
   const { canClose, getFormData, reload, defaults, formRef } = useZodForm(SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA, commandDataForForm, (data) =>
     data.mode === 'flash'
@@ -58,6 +60,7 @@ export const ShowScreenAnimationCommand = ({ id, data: { dialogsRef, command, co
   const { Input, Select, EmbeddedUnitInput } = useNodeInputAttrsWithLabel(SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA, defaults);
   const [mode, setMode] = useState<string>(commandDataForForm.mode);
   const [color, setColor] = useState(commandDataForForm.color);
+  const [waitForCompletion, setWaitForCompletion] = useState(commandDataForForm.waitForCompletion);
 
   const modeOptions = useMemo(
     () => [
@@ -72,15 +75,18 @@ export const ShowScreenAnimationCommand = ({ id, data: { dialogsRef, command, co
     const result = canClose() && getFormData();
     if (!result || !result.success) return;
 
-    const { mode, color, alpha, power, speed, duration } = result.data;
-    const updatedKind = mode === 'flash' ? { mode, color: { ...hexToColor(color), alpha }, duration } : { mode, power, speed, duration };
-    if (JSON.stringify(updatedKind) !== JSON.stringify(kind)) updateCommand({ kind: updatedKind });
+    const { mode, color, alpha, power, speed, duration, waitForCompletion } = result.data;
+    const updatedKind = mode === 'flash' ? { mode, color: { ...hexToColor(color), alpha } } : { mode, power, speed };
+    if (duration !== savedDuration || waitForCompletion !== savedWaitForCompletion || JSON.stringify(updatedKind) !== JSON.stringify(kind)) {
+      updateCommand({ kind: updatedKind, duration, waitForCompletion });
+    }
   };
 
   useEffect(() => {
     reload(commandDataForForm);
     setMode(commandDataForForm.mode);
     setColor(commandDataForForm.color);
+    setWaitForCompletion(commandDataForForm.waitForCompletion);
   }, [commandDataForForm, reload]);
 
   return (
@@ -118,6 +124,15 @@ export const ShowScreenAnimationCommand = ({ id, data: { dialogsRef, command, co
           labelLeft
           unit="s"
         />
+        <InputWithLeftLabelContainer className="nodrag" onDoubleClick={(event) => event.stopPropagation()}>
+          <Label htmlFor={`${id}-wait-for-completion`}>{t('event_command_screen_animation_wait_for_completion')}</Label>
+          <Toggle
+            id={`${id}-wait-for-completion`}
+            name="waitForCompletion"
+            checked={waitForCompletion}
+            onChange={(event) => setWaitForCompletion(event.currentTarget.checked)}
+          />
+        </InputWithLeftLabelContainer>
       </InputFormContainer>
     </CommandNode>
   );

@@ -1973,6 +1973,7 @@
   "event_command_screen_animation_power": "Puissance",
   "event_command_screen_animation_speed": "Vitesse",
   "event_command_screen_animation_duration": "Durée",
+  "event_command_screen_animation_wait_for_completion": "Attendre la fin de l’animation",
   "event_command_display_emotion": "Afficher une émotion",
   "event_command_manage_image": "Gérer les images",
   "event_command_manage_camera": "Déplacer la caméra",

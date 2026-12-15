@@ -216,10 +216,12 @@ const convertWaitMovementCompletionCommand = (): StudioEventCommandWaitMovementC
   ...createWaitMovementCompletionCommand(),
 });
 
-const buildScreenAnimationCommand = (kind: unknown): StudioEventCommandShowScreenAnimation | undefined => {
+const buildScreenAnimationCommand = (kind: unknown, frames: number): StudioEventCommandShowScreenAnimation | undefined => {
   const result = EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR.safeParse({
     type: 'show_screen_animation',
     kind,
+    duration: rmxpFramesToSeconds(frames),
+    waitForCompletion: false,
     connections: {},
     studioData: { x: 0, y: 0, comments: [] },
   });
@@ -234,22 +236,24 @@ const convertScreenFlashCommand = (_: StudioEvent, [color, frames]: unknown[]) =
   if (!bytes.every((byte) => Number.isInteger(byte) && byte >= 0 && byte <= 255)) return;
 
   const channels = new DataView(Uint8Array.from(bytes).buffer);
-  return buildScreenAnimationCommand({
-    mode: 'flash',
-    color: {
-      red: Math.round(channels.getFloat64(0, true)),
-      green: Math.round(channels.getFloat64(8, true)),
-      blue: Math.round(channels.getFloat64(16, true)),
-      alpha: Math.round(channels.getFloat64(24, true)),
+  return buildScreenAnimationCommand(
+    {
+      mode: 'flash',
+      color: {
+        red: Math.round(channels.getFloat64(0, true)),
+        green: Math.round(channels.getFloat64(8, true)),
+        blue: Math.round(channels.getFloat64(16, true)),
+        alpha: Math.round(channels.getFloat64(24, true)),
+      },
     },
-    duration: rmxpFramesToSeconds(frames),
-  });
+    frames,
+  );
 };
 
 // RMXP command 225
 const convertScreenShakeCommand = (_: StudioEvent, [power, speed, frames]: unknown[]) => {
   if (typeof frames !== 'number') return;
-  return buildScreenAnimationCommand({ mode: 'shake', power, speed, duration: rmxpFramesToSeconds(frames) });
+  return buildScreenAnimationCommand({ mode: 'shake', power, speed }, frames);
 };
 
 // RMXP commands 241

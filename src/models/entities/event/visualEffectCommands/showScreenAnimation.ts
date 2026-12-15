@@ -13,15 +13,15 @@ export const EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR = z.object({
         blue: POSITIVE_OR_ZERO_INT.max(255),
         alpha: POSITIVE_OR_ZERO_INT.max(255),
       }),
-      duration: POSITIVE_FLOAT.step(0.001).max(99),
     }),
     z.object({
       mode: z.literal('shake'),
       power: POSITIVE_INT.min(1).max(9),
       speed: POSITIVE_INT.min(1).max(9),
-      duration: POSITIVE_FLOAT.step(0.001).max(99),
     }),
   ]),
+  duration: POSITIVE_FLOAT.step(0.001).max(99),
+  waitForCompletion: z.boolean().default(false),
   connections: z.record(COMMAND_CONNECTION_ID_VALIDATOR, EVENT_COMMAND_CONNECTION_VALIDATOR),
   studioData: EVENT_COMMAND_STUDIO_DATA_VALIDATOR,
 });
@@ -34,7 +34,8 @@ export const SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA = z.object({
   alpha: FLASH_FIELDS.shape.color.shape.alpha,
   power: SHAKE_FIELDS.shape.power,
   speed: SHAKE_FIELDS.shape.speed,
-  duration: FLASH_FIELDS.shape.duration,
+  duration: POSITIVE_FLOAT.step(0.001).max(99),
+  waitForCompletion: z.boolean(),
 });
 
 export type StudioEventCommandShowScreenAnimation = z.infer<typeof EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR>;

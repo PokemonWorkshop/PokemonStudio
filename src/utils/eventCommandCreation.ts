@@ -46,7 +46,9 @@ export const DEFAULT_SCREEN_FLASH = { red: 255, green: 255, blue: 255, alpha: 25
 export const DEFAULT_SCREEN_SHAKE = { power: 5, speed: 5 };
 
 export const createShowScreenAnimationCommand = (): Omit<StudioEventCommandData<StudioEventCommandShowScreenAnimation>, 'type'> => ({
-  kind: { mode: 'flash', color: { ...DEFAULT_SCREEN_FLASH }, duration: 1 },
+  kind: { mode: 'flash', color: { ...DEFAULT_SCREEN_FLASH } },
+  duration: 1,
+  waitForCompletion: false,
 });
 
 export const createOpenSaveMenuCommand = () => ({});

@@ -38,7 +38,7 @@ const ParameterGroup = styled.fieldset`
 
 export const ShowScreenAnimationEditor = forwardRef<EditorHandlingClose, EventEditorProps>(({ commandId, event }, ref) => {
   const { command, updateCommand } = useCommandEditor<StudioEventCommandShowScreenAnimation>(event, commandId);
-  const { kind } = command;
+  const { kind, duration: savedDuration, waitForCompletion: savedWaitForCompletion } = command;
   const { t } = useTranslation();
 
   const commandDataForForm = useMemo(
@@ -48,16 +48,17 @@ export const ShowScreenAnimationEditor = forwardRef<EditorHandlingClose, EventEd
       alpha: kind.mode === 'flash' ? kind.color.alpha : DEFAULT_SCREEN_FLASH.alpha,
       power: kind.mode === 'shake' ? kind.power : DEFAULT_SCREEN_SHAKE.power,
       speed: kind.mode === 'shake' ? kind.speed : DEFAULT_SCREEN_SHAKE.speed,
-      duration: kind.duration,
+      duration: savedDuration,
+      waitForCompletion: savedWaitForCompletion,
     }),
-    [kind],
+    [kind, savedDuration, savedWaitForCompletion],
   );
   const { canClose, getFormData, defaults, formRef } = useZodForm(SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA, commandDataForForm, (data) =>
     data.mode === 'flash'
       ? { ...data, ...DEFAULT_SCREEN_SHAKE }
       : { ...data, color: colorToHex(DEFAULT_SCREEN_FLASH), alpha: DEFAULT_SCREEN_FLASH.alpha },
   );
-  const { Input, Select, EmbeddedUnitInput } = useInputAttrsWithLabel(SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA, defaults);
+  const { Input, Select, EmbeddedUnitInput, Toggle } = useInputAttrsWithLabel(SHOW_SCREEN_ANIMATION_EDITOR_SCHEMA, defaults);
   const [mode, setMode] = useState<string>(commandDataForForm.mode);
   const [color, setColor] = useState(commandDataForForm.color);
 
@@ -73,9 +74,11 @@ export const ShowScreenAnimationEditor = forwardRef<EditorHandlingClose, EventEd
     const result = canClose() && getFormData();
     if (!result || !result.success) return;
 
-    const { mode, color, alpha, power, speed, duration } = result.data;
-    const updatedKind = mode === 'flash' ? { mode, color: { ...hexToColor(color), alpha }, duration } : { mode, power, speed, duration };
-    if (JSON.stringify(updatedKind) !== JSON.stringify(kind)) updateCommand({ kind: updatedKind });
+    const { mode, color, alpha, power, speed, duration, waitForCompletion } = result.data;
+    const updatedKind = mode === 'flash' ? { mode, color: { ...hexToColor(color), alpha } } : { mode, power, speed };
+    if (duration !== savedDuration || waitForCompletion !== savedWaitForCompletion || JSON.stringify(updatedKind) !== JSON.stringify(kind)) {
+      updateCommand({ kind: updatedKind, duration, waitForCompletion });
+    }
   };
   useEditorHandlingClose(ref, onClose, canClose);
 
@@ -113,6 +116,11 @@ export const ShowScreenAnimationEditor = forwardRef<EditorHandlingClose, EventEd
           aria-label={t('event_command_screen_animation_duration')}
           labelLeft
           unit="s"
+        />
+        <Toggle
+          name="waitForCompletion"
+          label={t('event_command_screen_animation_wait_for_completion')}
+          aria-label={t('event_command_screen_animation_wait_for_completion')}
         />
       </InputFormContainer>
     </Editor>
