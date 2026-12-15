@@ -34,6 +34,19 @@ Use an already implemented command in the same category as a reference
    - `event_command_<command_type>` (title), optional `event_command_<command_type>_helper`, and one `event_command_<label>` key per field label.
    - Write en + fr (and pt when known); other languages get the English text (existing convention). Reuse existing keys when possible (`creature`, `form`, `event_command_action_*`, `bestiary_deleted`...).
 10. **Select data** – use `useSelectOptions('<key>')` (`@hooks/useSelectOptions`) for database entities (`dex`, `creatures`, `quests`, `maps`, `events`...). Forms of a creature: `state.projectData.pokemon[dbSymbol].forms`.
+11. **Documentation (always, automatically)** – add a section for the command in `docs/design/events/event-builder/instructions/<category>.md` (e.g. `game-interfaces.md` for `game_interfaces`), without asking the user. Place it among the implemented instructions (before the `## Ideas` section) and mirror the existing sections:
+    - `## <Command title>` + one sentence starting with the title ("<Title> lets users ...").
+    - `### Parameters` table (`| Parameter | Description |`) listing each parameter, its modes/conditions and default value; or the sentence "<Title> has no parameters, and its node has no body." when there is none.
+    - `### Node` with "From top to bottom, the node's body holds:" and a numbered list.
+    - If the command was listed as "still being explored" (🚧) or in `## Ideas`, replace that entry. Written in English.
+12. **RMXP conversion (ask the user first)** – some commands must be converted from RMXP events, others not. **Always ask the user (ask_user) whether a conversion is needed** before implementing it. If yes, in `utils/events/EventConvertUtils.ts`:
+    - Add `convert<Name>Command` returning `{ type, connections: {}, studioData: { x: 0, y: 0, comments: [] }, ...create<Name>Command() }`, with a `// RMXP command <code>` comment (see `convertWaitMovementCompletionCommand`).
+    - Read the RMXP parameters from `params` when needed (see `convertWaitCommand`).
+    - Register it in `RMXPCommandToStudioCommand` by RMXP command code (multi-line continuations go to `RMXPCommandMultilineToStudioCommand`).
+
+## Ignore variables
+
+Variables are not implemented in Studio yet: never implement anything related to them (variable-based parameters, variable selects, variable targets, `*_variable` modes), even if the issue or the wiki mention them.
 
 ## Form conventions
 
