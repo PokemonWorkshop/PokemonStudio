@@ -36,6 +36,26 @@ From top to bottom, the node's body holds:
 
 1. Access
 
+## Open Pokédex
+
+Open Pokédex lets users open the Pokédex, either to browse it or to show the entry of a specific Pokémon.
+
+### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| Mode | What the Pokédex shows: Browse Pokédex, or Show the entry of a Pokémon |
+| Pokédex | Browse mode only. The Pokédex to open; "By default" opens the active Pokédex |
+| Pokémon | Show entry mode only. The Pokémon whose entry is shown |
+| Form | Show entry mode only. The form of the chosen Pokémon, reset to the first form when the Pokémon changes |
+
+### Node
+
+From top to bottom, the node's body holds:
+
+1. Mode
+2. Pokédex (Browse mode), or Pokémon then Form (Show entry mode)
+
 ## Return to title screen
 
 Return to title screen lets users end the current game and bring the player back to the title screen.

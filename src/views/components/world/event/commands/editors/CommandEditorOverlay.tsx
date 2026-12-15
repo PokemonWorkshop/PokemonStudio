@@ -12,6 +12,7 @@ import { StopSoundsEditor } from './audioCommands/stopSoundsEditor';
 import { DefaultEditor } from './DefaultEditor';
 import { StopEventExecutionEditor } from './flowControlCommands/StopEventExecutionEditor';
 import { WaitEditor } from './flowControlCommands/WaitEditor';
+import { CallSceneBestiaryEditor } from './gameInterfaceCommands/CallSceneBestiaryEditor';
 import { ManageAccessMainMenuEditor } from './gameInterfaceCommands/ManageAccessMainMenuEditor';
 import { ReturnToTitleScreenEditor } from './gameInterfaceCommands/ReturnToTitleScreenEditor';
 import { ShowChoiceEditor } from './messageCommands/ShowChoiceEditor';
@@ -91,6 +92,8 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'open_shop':
       case 'open_custom_scene':
         return <DefaultEditor ref={handleCloseRef} />;
+      case 'call_scene_bestiary':
+        return <CallSceneBestiaryEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'manage_access_main_menu':
         return <ManageAccessMainMenuEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'trigger_game_over':
