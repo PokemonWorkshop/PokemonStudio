@@ -20,6 +20,7 @@ import { ManageAccessSaveMenuCommand } from '../commands/nodes/saveCommands/Mana
 import { OpenSaveMenuCommand } from '../commands/nodes/saveCommands/OpenSaveMenuCommand';
 import { InsertScriptCommand } from '../commands/nodes/scriptCommands/InsertScriptCommand';
 import { StartCommand } from '../commands/nodes/startCommands/StartCommand';
+import { ShowScreenAnimationCommand } from '../commands/nodes/visualEffectCommands/ShowScreenAnimationCommand';
 import { ShadowNode } from './ShadowNode';
 
 export const CommandToNodes: Record<StudioEventCommandType | 'shadow_node', (props: CommandNodeProps) => JSX.Element> = {
@@ -85,7 +86,7 @@ export const CommandToNodes: Record<StudioEventCommandType | 'shadow_node', (pro
   play_creature_cry: DefaultCommand,
   change_screen_tone: DefaultCommand,
   display_animation: DefaultCommand,
-  display_screen_animation: DefaultCommand,
+  show_screen_animation: ShowScreenAnimationCommand,
   display_emotion: DefaultCommand,
   manage_image: DefaultCommand,
   manage_camera: DefaultCommand,

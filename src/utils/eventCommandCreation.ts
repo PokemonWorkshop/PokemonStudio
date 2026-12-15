@@ -1,6 +1,7 @@
 import type { StudioEventCommand, StudioEventCommandData, StudioEventCommandType } from '@modelEntities/event/command';
 import { StudioEvent } from '@modelEntities/event/event';
 import { AudioBackgroundChannel, AudioChannel } from '@modelEntities/event/globalCommand';
+import type { StudioEventCommandShowScreenAnimation } from '@modelEntities/event/visualEffectCommands/showScreenAnimation';
 import { findFirstAvailablePriorityEvent, findMultipleAvailableTextIdsEvent } from './ModelUtils';
 
 export const createShowMessageCommand = (event: StudioEvent) => {
@@ -40,6 +41,13 @@ export const createWaitMovementCompletionCommand = () => {
 };
 
 export const createWaitCommand = () => ({ waitDuration: 1 });
+
+export const DEFAULT_SCREEN_FLASH = { red: 255, green: 255, blue: 255, alpha: 255 };
+export const DEFAULT_SCREEN_SHAKE = { power: 5, speed: 5 };
+
+export const createShowScreenAnimationCommand = (): Omit<StudioEventCommandData<StudioEventCommandShowScreenAnimation>, 'type'> => ({
+  kind: { mode: 'flash', color: { ...DEFAULT_SCREEN_FLASH }, duration: 1 },
+});
 
 export const createOpenSaveMenuCommand = () => ({});
 export const createManageAccessSaveMenuCommand = () => ({ action: 'enable' });
@@ -137,7 +145,7 @@ export const EventCommandCreation: Record<StudioEventCommandType, (event: Studio
     play_creature_cry: dummy,
     change_screen_tone: dummy,
     display_animation: dummy,
-    display_screen_animation: dummy,
+    show_screen_animation: createShowScreenAnimationCommand,
     display_emotion: dummy,
     manage_image: dummy,
     manage_camera: dummy,

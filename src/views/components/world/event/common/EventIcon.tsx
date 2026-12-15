@@ -154,7 +154,7 @@ export const IconsFromCommand: Record<StudioEventCommandType, EventIconData> = {
   play_creature_cry: { icon: <AudioIcon />, color: 'cyanDark' },
   change_screen_tone: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
   display_animation: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
-  display_screen_animation: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
+  show_screen_animation: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
   display_emotion: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
   manage_image: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
   manage_camera: { icon: <VisualEffectsIcon />, color: 'celadonDark' },
