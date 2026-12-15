@@ -175,12 +175,12 @@ export const COMMANDS_FROM_CATEGORY: Record<StudioEventCommandCategory, EventCom
   game_interfaces: [
     { commandType: 'open_scene' },
     { commandType: 'open_shop' },
-    { commandType: 'open_custom_scene' },
+    { commandType: 'open_creature_shop' },
     { commandType: 'call_scene_bestiary', enabled: true },
     { commandType: 'manage_access_main_menu' },
     { commandType: 'trigger_game_over' },
     { commandType: 'return_to_title_screen' },
-    { commandType: 'open_creature_shop' },
+    { commandType: 'open_custom_scene' },
   ],
   quests: [
     { commandType: 'start_quest' },
