@@ -120,6 +120,7 @@ export const CallSceneBestiaryCommand = ({ id, data: { dialogsRef, command, comm
             />
             <Select
               name="form"
+              key={dbSymbol}
               label={t('form')}
               options={formOptions}
               value={form}
