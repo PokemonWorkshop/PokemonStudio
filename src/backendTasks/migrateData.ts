@@ -1,6 +1,7 @@
 import { PROJECT_VALIDATOR, StudioProject } from '@modelEntities/project';
 import i18n from '@src/i18n';
 import { MIGRATION_CONFIG } from '@src/migrations/migrationConfig';
+import { selectMigrations } from '@src/migrations/selectMigrations';
 import { ChannelNames, sendProgress } from '@utils/BackendTask';
 import { parseJSON } from '@utils/json/parse';
 import type { StudioSettings } from '@utils/settings';
@@ -18,9 +19,7 @@ export type MigrateDataOutput = { projectStudio: StudioProject };
 const migrateData = async (payload: MigrateDataInput, event: IpcMainEvent, channels: ChannelNames) => {
   log.info('migrate-data', `Current project version: ${payload.projectVersion}`);
 
-  const migrationFound = MIGRATION_CONFIG.filter(
-    (migration) => migration.version.localeCompare(payload.projectVersion, undefined, { numeric: true }) !== -1,
-  );
+  const migrationFound = selectMigrations(MIGRATION_CONFIG, payload.projectVersion);
   if (migrationFound.length > 0) {
     log.info('migrate-data', `Found ${migrationFound.length} migrations`);
     await migrationFound.reduce(async (prev, curr, index) => {
