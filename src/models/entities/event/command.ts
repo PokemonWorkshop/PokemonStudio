@@ -6,6 +6,7 @@ import { EVENT_COMMAND_STOP_SOUNDS_VALIDATOR } from './audioCommands/stopSounds'
 import type { StudioEventCommandCategory } from './category';
 import { EVENT_COMMAND_STOP_EVENT_EXECUTION_VALIDATOR } from './flowControlCommands/stopEventExecution';
 import { EVENT_COMMAND_WAIT_VALIDATOR } from './flowControlCommands/wait';
+import { EVENT_COMMAND_CALL_SCENE_BESTIARY_VALIDATOR } from './gameInterfaceCommands/callSceneBestiary';
 import { EVENT_COMMAND_MANAGE_ACCESS_MAIN_MENU_VALIDATOR } from './gameInterfaceCommands/manageAccessMainMenu';
 import { EVENT_COMMAND_RETURN_TO_TITLE_SCREEN_VALIDATOR } from './gameInterfaceCommands/returnToTitleScreen';
 import { COMMAND_CONNECTION_ID_VALIDATOR, EVENT_COMMAND_CONNECTION_VALIDATOR, EVENT_COMMAND_STUDIO_DATA_VALIDATOR } from './globalCommand';
@@ -74,6 +75,7 @@ export const EVENT_COMMAND_VALIDATOR = z.discriminatedUnion('type', [
   GENERIC_COMMAND('open_scene'),
   GENERIC_COMMAND('open_shop'),
   GENERIC_COMMAND('open_custom_scene'),
+  EVENT_COMMAND_CALL_SCENE_BESTIARY_VALIDATOR,
   EVENT_COMMAND_MANAGE_ACCESS_MAIN_MENU_VALIDATOR,
   GENERIC_COMMAND('trigger_game_over'),
   EVENT_COMMAND_RETURN_TO_TITLE_SCREEN_VALIDATOR,
@@ -173,11 +175,12 @@ export const COMMANDS_FROM_CATEGORY: Record<StudioEventCommandCategory, EventCom
   game_interfaces: [
     { commandType: 'open_scene' },
     { commandType: 'open_shop' },
-    { commandType: 'open_custom_scene' },
+    { commandType: 'open_creature_shop' },
+    { commandType: 'call_scene_bestiary', enabled: true },
     { commandType: 'manage_access_main_menu' },
     { commandType: 'trigger_game_over' },
     { commandType: 'return_to_title_screen' },
-    { commandType: 'open_creature_shop' },
+    { commandType: 'open_custom_scene' },
   ],
   quests: [
     { commandType: 'start_quest' },
