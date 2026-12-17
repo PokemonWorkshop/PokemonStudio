@@ -66,6 +66,17 @@ If you want to contribute to the Pokémon Studio development, make sure to:
 - Access the [Code Guidelines](CodeGuidelines.md) to know them,
 - Ask any question you want to the contributors.
 
+### Unit tests
+
+Run `npm test` after installing the dependencies. Unit tests are located in `tests/unit/` and use the Node.js test runner with the existing TypeScript tooling.
+
+- Write tests in TypeScript with `node:test` and `node:assert/strict`.
+- Test observable behavior and use small fixtures. Mock Electron and other external boundaries when needed.
+- Unit tests must not start Studio, download PSDK binaries, access the network, or modify a real project.
+- Run the existing tests before changing dependencies, and add tests for relevant regressions when fixing them.
+
+The unit-test workflow runs on Windows and Linux for pull requests targeting `develop` or `main`. These tests do not replace functional testing of the packaged application.
+
 ### For testers
 
 If you want to contribute to the Pokémon Studio development by testing new features, make sure to:
