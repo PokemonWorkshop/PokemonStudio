@@ -112,7 +112,7 @@
     "node-loader": "^2.1.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3",
-    "vite": "^8.0.8",
+    "vite": "^8.4.4",
     "vite-plugin-static-copy": "^4.1.1",
     "vite-plugin-svgr": "^5.2.0"
   },
