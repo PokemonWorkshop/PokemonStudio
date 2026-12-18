@@ -25,6 +25,7 @@ import { ManageAccessSaveMenuEditor } from './saveCommands/ManageAccessSaveMenuE
 import { OpenSaveMenuEditor } from './saveCommands/OpenSaveMenuEditor';
 import { InsertScriptEditor } from './scriptCommands/InsertScriptEditor';
 import { StartEditor } from './startCommands/StartEditor';
+import { ShowScreenAnimationEditor } from './visualEffectCommands/ShowScreenAnimationEditor';
 
 export type CommandEditorAndDeletionKeys = StudioEventCommandType;
 export type CommandDialogsRef = React.RefObject<DialogRefData<CommandEditorAndDeletionKeys> | null>;
@@ -115,10 +116,11 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
         return <MemorizeBackgroundSoundsEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'restore_background_sounds':
         return <RestoreBackgroundSoundsEditor commandId={commandId} event={event} ref={handleCloseRef} />;
+      case 'show_screen_animation':
+        return <ShowScreenAnimationEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'play_creature_cry':
       case 'change_screen_tone':
       case 'display_animation':
-      case 'display_screen_animation':
       case 'display_emotion':
       case 'manage_image':
       case 'manage_camera':

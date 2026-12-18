@@ -10,6 +10,10 @@ import { AudioChannel, CommandId } from '@modelEntities/event/globalCommand';
 import { StudioEventCommandWaitMovementCompletion } from '@modelEntities/event/movementCommands/waitMovementCompletion';
 import { StudioEventCommandInsertScript } from '@modelEntities/event/scriptCommands/insertScript';
 import { StudioEventCommandStart, StudioEventTrigger } from '@modelEntities/event/startCommands/start';
+import {
+  EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR,
+  StudioEventCommandShowScreenAnimation,
+} from '@modelEntities/event/visualEffectCommands/showScreenAnimation';
 import { ProjectData } from '@src/GlobalStateProvider';
 import {
   createInsertScriptCommand,
@@ -181,11 +185,13 @@ const convertPlaySoundCommand = (_: StudioEvent, channel: AudioChannel, params: 
   };
 };
 
+// RMXP commands use 30 frames per second.
+const rmxpFramesToSeconds = (frames: number) => Math.trunc((frames / 30) * 1000) / 1000;
+
 // RMXP command 106
 const convertWaitCommand = (_: StudioEvent, params: unknown[]): StudioEventCommandWait => {
   const waitDurationFrames = (params[0] as number) ?? 1;
-  // On RMXP, 30 frames = 1 second
-  const waitDuration = Math.trunc((waitDurationFrames / 30) * 1000) / 1000;
+  const waitDuration = rmxpFramesToSeconds(waitDurationFrames);
   return {
     type: 'wait_for_set_time',
     connections: {},
@@ -209,6 +215,46 @@ const convertWaitMovementCompletionCommand = (): StudioEventCommandWaitMovementC
   studioData: { x: 0, y: 0, comments: [] },
   ...createWaitMovementCompletionCommand(),
 });
+
+const buildScreenAnimationCommand = (kind: unknown, frames: number): StudioEventCommandShowScreenAnimation | undefined => {
+  const result = EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR.safeParse({
+    type: 'show_screen_animation',
+    kind,
+    duration: rmxpFramesToSeconds(frames),
+    waitForCompletion: false,
+    connections: {},
+    studioData: { x: 0, y: 0, comments: [] },
+  });
+  return result.success ? result.data : undefined;
+};
+
+// RMXP command 224
+const convertScreenFlashCommand = (_: StudioEvent, [color, frames]: unknown[]) => {
+  if (!Array.isArray(color) || color.length !== 1 || typeof frames !== 'number') return;
+  const [bytes] = color;
+  if (!Array.isArray(bytes) || bytes.length !== 32) return;
+  if (!bytes.every((byte) => Number.isInteger(byte) && byte >= 0 && byte <= 255)) return;
+
+  const channels = new DataView(Uint8Array.from(bytes).buffer);
+  return buildScreenAnimationCommand(
+    {
+      mode: 'flash',
+      color: {
+        red: Math.round(channels.getFloat64(0, true)),
+        green: Math.round(channels.getFloat64(8, true)),
+        blue: Math.round(channels.getFloat64(16, true)),
+        alpha: Math.round(channels.getFloat64(24, true)),
+      },
+    },
+    frames,
+  );
+};
+
+// RMXP command 225
+const convertScreenShakeCommand = (_: StudioEvent, [power, speed, frames]: unknown[]) => {
+  if (typeof frames !== 'number') return;
+  return buildScreenAnimationCommand({ mode: 'shake', power, speed }, frames);
+};
 
 // RMXP commands 241
 const convertPlaySoundCommandBGM = (_: StudioEvent, params: unknown[]): StudioEventCommandPlaySound => {
@@ -297,10 +343,12 @@ const convertInsertScriptMultilineCommand = (_: StudioEvent, params: unknown[], 
   };
 };
 
-const RMXPCommandToStudioCommand: Record<number, (event: StudioEvent, params: unknown[]) => StudioEventCommand> = {
+const RMXPCommandToStudioCommand: Record<number, (event: StudioEvent, params: unknown[]) => StudioEventCommand | undefined> = {
   106: convertWaitCommand,
   115: convertStopEventExecutionCommand,
   210: convertWaitMovementCompletionCommand,
+  224: convertScreenFlashCommand,
+  225: convertScreenShakeCommand,
   241: convertPlaySoundCommandBGM,
   242: convertStopSoundsCommandBGM,
   245: convertPlaySoundCommandBGS,
@@ -329,7 +377,7 @@ export const convertCommand = (
   const convertCommand = RMXPCommandToStudioCommand[rmxpCommand.code];
   if (convertCommand) {
     const command = convertCommand(event, rmxpCommand.parameters);
-    return { command, isNewCommand: true };
+    return command && { command, isNewCommand: true };
   }
 
   const convertCommandMultiline = RMXPCommandMultilineToStudioCommand[rmxpCommand.code];
