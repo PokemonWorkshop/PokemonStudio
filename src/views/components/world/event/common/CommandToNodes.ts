@@ -8,6 +8,7 @@ import { RestoreBackgroundSoundsCommand } from '../commands/nodes/audioCommands/
 import { StopSoundsCommand } from '../commands/nodes/audioCommands/StopSoundsCommand';
 import { StopEventExecutionCommand } from '../commands/nodes/flowControlCommands/StopEventExecutionCommand';
 import { WaitCommand } from '../commands/nodes/flowControlCommands/WaitCommand';
+import { CallSceneBestiaryCommand } from '../commands/nodes/gameInterfaceCommands/CallSceneBestiaryCommand';
 import { ManageAccessMainMenuCommand } from '../commands/nodes/gameInterfaceCommands/ManageAccessMainMenuCommand';
 import { ReturnToTitleScreenCommand } from '../commands/nodes/gameInterfaceCommands/ReturnToTitleScreenCommand';
 import { ShowChoiceCommand } from '../commands/nodes/messageCommands/ShowChoiceCommand';
@@ -68,6 +69,7 @@ export const CommandToNodes: Record<StudioEventCommandType | 'shadow_node', (pro
   open_scene: DefaultCommand,
   open_shop: DefaultCommand,
   open_custom_scene: DefaultCommand,
+  call_scene_bestiary: CallSceneBestiaryCommand,
   manage_access_main_menu: ManageAccessMainMenuCommand,
   trigger_game_over: DefaultCommand,
   return_to_title_screen: ReturnToTitleScreenCommand,

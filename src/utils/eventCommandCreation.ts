@@ -54,6 +54,7 @@ export const createShowScreenAnimationCommand = (): Omit<StudioEventCommandData<
 export const createOpenSaveMenuCommand = () => ({});
 export const createManageAccessSaveMenuCommand = () => ({ action: 'enable' });
 
+export const createCallSceneBestiaryCommand = () => ({ kind: { mode: 'browse_bestiary', bestiaryVariantDbSymbol: '__undef__' } });
 export const createReturnToTitleScreenCommand = () => ({});
 export const createManageAccessMainMenuCommand = () => ({ action: 'enable' });
 
@@ -129,6 +130,7 @@ export const EventCommandCreation: Record<StudioEventCommandType, (event: Studio
     open_scene: dummy,
     open_shop: dummy,
     open_custom_scene: dummy,
+    call_scene_bestiary: createCallSceneBestiaryCommand,
     manage_access_main_menu: createManageAccessMainMenuCommand,
     trigger_game_over: dummy,
     return_to_title_screen: createReturnToTitleScreenCommand,
