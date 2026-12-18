@@ -20,6 +20,7 @@ import { EVENT_COMMAND_MANAGE_ACCESS_SAVE_MENU_VALIDATOR } from './saveCommands/
 import { EVENT_COMMAND_OPEN_SAVE_MENU_VALIDATOR } from './saveCommands/openSaveMenu';
 import { EVENT_COMMAND_INSERT_SCRIPT_VALIDATOR } from './scriptCommands/insertScript';
 import { EVENT_COMMAND_START_VALIDATOR } from './startCommands/start';
+import { EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR } from './visualEffectCommands/showScreenAnimation';
 
 export type StudioEventCommandConnection = z.infer<typeof EVENT_COMMAND_CONNECTION_VALIDATOR>;
 
@@ -94,7 +95,7 @@ export const EVENT_COMMAND_VALIDATOR = z.discriminatedUnion('type', [
   GENERIC_COMMAND('play_creature_cry'),
   GENERIC_COMMAND('change_screen_tone'),
   GENERIC_COMMAND('display_animation'),
-  GENERIC_COMMAND('display_screen_animation'),
+  EVENT_COMMAND_SHOW_SCREEN_ANIMATION_VALIDATOR,
   GENERIC_COMMAND('display_emotion'),
   GENERIC_COMMAND('manage_image'),
   GENERIC_COMMAND('manage_camera'),
@@ -201,7 +202,7 @@ export const COMMANDS_FROM_CATEGORY: Record<StudioEventCommandCategory, EventCom
   visual_effects: [
     { commandType: 'change_screen_tone' },
     { commandType: 'display_animation' },
-    { commandType: 'display_screen_animation' },
+    { commandType: 'show_screen_animation', enabled: true },
     { commandType: 'display_emotion' },
     { commandType: 'manage_image' },
     { commandType: 'manage_camera' },
