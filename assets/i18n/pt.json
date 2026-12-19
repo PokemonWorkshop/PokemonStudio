@@ -1934,6 +1934,8 @@
   "event_command_open_shop": "Abrir a loja",
   "event_command_open_custom_scene": "Abrir uma interface personalizada",
   "event_command_call_scene_bestiary": "Open Pokédex",
+  "event_command_call_scene_mystery_gift": "Abrir o menu Presente Misterioso",
+  "event_command_call_scene_trainer_card": "Abrir o cartão de treinador",
   "event_command_bestiary_mode": "Mode",
   "event_command_bestiary_mode_browse": "Browse Pokédex",
   "event_command_bestiary_mode_show_entry": "Show the entry of a Pokémon",
