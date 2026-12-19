@@ -26,9 +26,9 @@ Manage main menu access lets users allow or deny the player access to the main m
 
 ### Parameters
 
-| Parameter | Description |
-| --- | --- |
-| Access | The change made to the player's access: Allow, Deny, or Toggle (which reverses the current access) |
+| Parameter | Description                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Access    | The change made to the player's access: Allow, Deny, or Toggle (which reverses the current access) |
 
 ### Node
 
@@ -42,12 +42,12 @@ Open Pokédex lets users open the Pokédex, either to browse it or to show the e
 
 ### Parameters
 
-| Parameter | Description |
-| --- | --- |
-| Mode | What the Pokédex shows: Browse Pokédex, or Show the entry of a Pokémon |
-| Pokédex | Browse mode only. The Pokédex to open; "By default" opens the active Pokédex |
-| Pokémon | Show entry mode only. The Pokémon whose entry is shown |
-| Form | Show entry mode only. The form of the chosen Pokémon, reset to the first form when the Pokémon changes |
+| Parameter | Description                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------ |
+| Mode      | What the Pokédex shows: Browse Pokédex, or Show the entry of a Pokémon                                 |
+| Pokédex   | Browse mode only. The Pokédex to open; "By default" opens the active Pokédex                           |
+| Pokémon   | Show entry mode only. The Pokémon whose entry is shown                                                 |
+| Form      | Show entry mode only. The form of the chosen Pokémon, reset to the first form when the Pokémon changes |
 
 ### Node
 
@@ -55,6 +55,18 @@ From top to bottom, the node's body holds:
 
 1. Mode
 2. Pokédex (Browse mode), or Pokémon then Form (Show entry mode)
+
+## Open Mystery Gift
+
+Open Mystery Gift lets users open the Mystery Gift menu.
+
+Open Mystery Gift has no parameters, and its node has no body.
+
+## Open Player Information
+
+Open Player Information lets users show the player's Trainer Card.
+
+Open Player Information has no parameters, and its node has no body.
 
 ## Return to title screen
 
