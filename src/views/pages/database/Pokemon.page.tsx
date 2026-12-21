@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
 import { DeleteButtonWithIcon } from '@components/buttons';
-import { DataBlockWrapper, DataBlockWithAction } from '@components/database/dataBlocks';
-import { StatisticsDataBlock } from '@components/database/pokemon/pokemonDataBlock/StatisticsDataBlock';
+import { DatabasePageStyle } from '@components/database/DatabasePageStyle';
+import { DatabaseTabsBar } from '@components/database/DatabaseTabsBar';
+import { DataBlockWithAction, DataBlockWrapper } from '@components/database/dataBlocks';
+import { PokemonEditorAndDeletionKeys, PokemonEditorOverlay } from '@components/database/pokemon/editors/PokemonEditorOverlay';
 import { PokemonControlBar } from '@components/database/pokemon/PokemonControlBar';
+import { AbilitiesDataBlock } from '@components/database/pokemon/pokemonDataBlock/AbilitiesDataBlock';
+import { EncounterDataBlock } from '@components/database/pokemon/pokemonDataBlock/EncounterDataBlock';
 import { EvolutionDataBlock } from '@components/database/pokemon/pokemonDataBlock/EvolutionDataBlock';
 import { ExperienceDataBlock } from '@components/database/pokemon/pokemonDataBlock/ExperienceDataBlock';
 import { PokedexDataBlock } from '@components/database/pokemon/pokemonDataBlock/PokedexDataBlock';
 import { ReproductionDataBlock } from '@components/database/pokemon/pokemonDataBlock/ReproductionDataBlock';
-import { AbilitiesDataBlock } from '@components/database/pokemon/pokemonDataBlock/AbilitiesDataBlock';
+import { StatisticsDataBlock } from '@components/database/pokemon/pokemonDataBlock/StatisticsDataBlock';
 import { PokemonFrame } from '@components/database/pokemon/PokemonFrame';
-import { PageContainerStyle, PageDataConstrainerStyle } from './PageContainerStyle';
-import { DatabasePageStyle } from '@components/database/DatabasePageStyle';
-import { useTranslation } from 'react-i18next';
-import { EncounterDataBlock } from '@components/database/pokemon/pokemonDataBlock/EncounterDataBlock';
-import { DatabaseTabsBar } from '@components/database/DatabaseTabsBar';
 import { useDialogsRef } from '@hooks/useDialogsRef';
-import { PokemonEditorAndDeletionKeys, PokemonEditorOverlay } from '@components/database/pokemon/editors/PokemonEditorOverlay';
 import { useCreaturePage } from '@hooks/usePage';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { PageContainerStyle, PageDataConstrainerStyle } from './PageContainerStyle';
 
 export const PokemonPage = () => {
   const [evolutionIndex, setEvolutionIndex] = useState(0);
