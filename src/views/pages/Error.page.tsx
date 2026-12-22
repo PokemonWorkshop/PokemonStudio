@@ -1,7 +1,7 @@
-import { PrimaryButton, SecondaryButton } from '@components/buttons';
-import { DarkButton } from '@components/buttons/GenericButtons';
+import { PrimaryButton } from '@components/buttons';
 import { ErrorMessage } from '@components/error/ErrorMessage';
 import { Header } from '@components/home';
+import { TooltipContext } from '@ds/Tooltip/TooltipContext';
 import GlobalStyle from '@src/AppGlobalStyle';
 import theme from '@src/AppTheme';
 import React, { useEffect, useState } from 'react';
@@ -78,15 +78,7 @@ const ErrorActions = styled.div`
 export const ErrorPage = ({ error }: ErrorPageProps) => {
   const { t } = useTranslation();
   const isDev = window.api.isDev;
-  const [copied, setCopied] = useState(false);
   const [appVersion, setAppVersion] = useState('');
-
-  const copyError = () => {
-    navigator.clipboard.writeText(error.message).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
 
   useEffect(() => {
     window.api.getAppVersion().then((version) => setAppVersion(version));
@@ -96,30 +88,31 @@ export const ErrorPage = ({ error }: ErrorPageProps) => {
 
   return (
     <ThemeProvider theme={theme}>
-      <GlobalStyle />
-      <div />
-      <ErrorPageContainer>
-        <Header>
-          {t('version_current_version_editor', {
-            current_version_editor: appVersion,
-          })}
-        </Header>
-        {ERROR_IMAGE && <ErrorImage src={ERROR_IMAGE} alt="" draggable={false} />}
-        <ErrorTitle>{t('error_page_title')}</ErrorTitle>
-        <ErrorDescription>{t('error_page_description')}</ErrorDescription>
-        {error && <ErrorMessage message={error.message} />}
-        <ErrorActions>
-          <ErrorButtons>
-            {error && <DarkButton onClick={copyError}>{copied ? t('error_page_copied') : t('error_page_copy')}</DarkButton>}
-            {isDev ? (
-              <SecondaryButton onClick={() => window.location.reload()}>{t('error_page_reload')}</SecondaryButton>
-            ) : (
-              <PrimaryButton onClick={() => window.api.relaunch()}>{t('error_page_restart')}</PrimaryButton>
-            )}
-          </ErrorButtons>
-          {isDev && <span>{t('error_page_dev_warning')}</span>}
-        </ErrorActions>
-      </ErrorPageContainer>
+      <TooltipContext>
+        <GlobalStyle />
+        <div />
+        <ErrorPageContainer>
+          <Header>
+            {t('version_current_version_editor', {
+              current_version_editor: appVersion,
+            })}
+          </Header>
+          {ERROR_IMAGE && <ErrorImage src={ERROR_IMAGE} alt="" draggable={false} />}
+          <ErrorTitle>{t('error_page_title')}</ErrorTitle>
+          <ErrorDescription>{t('error_page_description')}</ErrorDescription>
+          {error && <ErrorMessage message={error.message} />}
+          <ErrorActions>
+            <ErrorButtons>
+              {isDev ? (
+                <PrimaryButton onClick={() => window.location.reload()}>{t('error_page_reload')}</PrimaryButton>
+              ) : (
+                <PrimaryButton onClick={() => window.api.relaunch()}>{t('error_page_restart')}</PrimaryButton>
+              )}
+            </ErrorButtons>
+            {isDev && <span>{t('error_page_dev_warning')}</span>}
+          </ErrorActions>
+        </ErrorPageContainer>
+      </TooltipContext>
     </ThemeProvider>
   );
 };
