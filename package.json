@@ -30,6 +30,10 @@
     }
   },
   "languages": {
+    "sv": {
+      "suffix": "Svenska",
+      "active": true
+    },
     "en": {
       "suffix": "English, US",
       "active": true
