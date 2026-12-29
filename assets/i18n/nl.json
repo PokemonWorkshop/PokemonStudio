@@ -1403,7 +1403,6 @@
   "error_page_description": "Pokémon Studio encountered an unexpected error.",
   "error_page_message_title": "Error message",
   "error_page_copy": "Copy the error message",
-  "error_page_copied": "Copied!",
   "error_page_restart": "Restart the application",
   "error_page_reload": "Reload the application",
   "error_page_dev_warning": "Only the front-end is reloaded",

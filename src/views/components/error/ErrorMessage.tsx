@@ -1,4 +1,3 @@
-import { CopyButton } from '@components/Copy';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
@@ -24,18 +23,6 @@ const ErrorMessageTextContainer = styled.div`
   background-color: ${({ theme }) => theme.colors.dark20};
   text-align: left;
   position: relative;
-
-  .copy-error {
-    position: absolute;
-    top: 4px;
-    right: 16px;
-    opacity: 0;
-    transition: opacity 0.10s;
-  }
-
-  &:hover .copy-error {
-    opacity: 1;
-  }
 `;
 
 const ErrorMessageTitle = styled.span`
@@ -85,9 +72,6 @@ export const ErrorMessage = ({ message }: ErrorMessageProps) => {
       <ErrorMessageTitle>{t('error_page_message_title')}</ErrorMessageTitle>
       <ErrorMessageTextContainer>
         <ErrorMessageText>{message}</ErrorMessageText>
-        <span className="copy-error">
-          <CopyButton dataToCopy={message} message={t('error_page_copy')} />
-        </span>
       </ErrorMessageTextContainer>
     </ErrorMessageContainer>
   );
