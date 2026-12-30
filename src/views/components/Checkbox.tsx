@@ -84,6 +84,8 @@ type CheckboxType = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxType>(({ className, indeterminate, ...props }, ref) => {
   const localRef = useRef<HTMLInputElement>(null);
 
+  useImperativeHandle(ref, () => localRef.current as HTMLInputElement, []);
+
   useEffect(() => {
     if (localRef.current) {
       if (localRef.current.checked) {

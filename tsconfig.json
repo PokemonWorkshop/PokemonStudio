@@ -29,5 +29,6 @@
       "@root/*": ["*"]
     }
   },
-  "include": ["src/**/*", "*.d.ts", "forge.config.ts", "updater_i18n.js", "eslint.config.mjs", "config/vite.alias.config.ts"]
+  "include": ["src/**/*", "tests/unit/**/*.ts", "*.d.ts", "forge.config.ts", "updater_i18n.js", "eslint.config.mjs", "config/vite.alias.config.ts"]
 }
+

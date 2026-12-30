@@ -5,16 +5,27 @@ import type { StudioEvent } from '@modelEntities/event/event';
 import type { CommandId } from '@modelEntities/event/globalCommand';
 import { assertUnreachable } from '@utils/assertUnreachable';
 import React from 'react';
+import { MemorizeBackgroundSoundsEditor } from './audioCommands/MemorizeBackgroundSoundsEditor';
+import { PlaySoundEditor } from './audioCommands/PlaySoundEditor';
+import { RestoreBackgroundSoundsEditor } from './audioCommands/RestoreBackgroundSoundsEditor';
+import { StopSoundsEditor } from './audioCommands/stopSoundsEditor';
 import { DefaultEditor } from './DefaultEditor';
+import { StopEventExecutionEditor } from './flowControlCommands/StopEventExecutionEditor';
+import { WaitEditor } from './flowControlCommands/WaitEditor';
+import { CallSceneBestiaryEditor } from './gameInterfaceCommands/CallSceneBestiaryEditor';
 import { ManageAccessMainMenuEditor } from './gameInterfaceCommands/ManageAccessMainMenuEditor';
 import { ReturnToTitleScreenEditor } from './gameInterfaceCommands/ReturnToTitleScreenEditor';
 import { ShowChoiceEditor } from './messageCommands/ShowChoiceEditor';
 import { ShowMessageEditor } from './messageCommands/ShowMessageEditor';
 import { WaitMovementCompletionEditor } from './movementCommands/WaitMovementCompletionEditor';
+import { CompleteQuestEditor } from './questCommands/CompleteQuestEditor';
+import { FailQuestEditor } from './questCommands/FailQuestEditor';
+import { StartQuestEditor } from './questCommands/StartQuestEditor';
 import { ManageAccessSaveMenuEditor } from './saveCommands/ManageAccessSaveMenuEditor';
 import { OpenSaveMenuEditor } from './saveCommands/OpenSaveMenuEditor';
 import { InsertScriptEditor } from './scriptCommands/InsertScriptEditor';
 import { StartEditor } from './startCommands/StartEditor';
+import { ShowScreenAnimationEditor } from './visualEffectCommands/ShowScreenAnimationEditor';
 
 export type CommandEditorAndDeletionKeys = StudioEventCommandType;
 export type CommandDialogsRef = React.RefObject<DialogRefData<CommandEditorAndDeletionKeys> | null>;
@@ -40,14 +51,18 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'exit_loop':
       case 'manage_conditions':
       case 'go_to':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'wait_for_set_time':
-      case 'stop_event_execution':
+        return <WaitEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'call_event':
       case 'trigger_event':
       case 'change_event_parameters':
       case 'move_event':
       case 'teleport_event':
       case 'teleport_player':
+        return <DefaultEditor ref={handleCloseRef} />;
+      case 'stop_event_execution':
+        return <StopEventExecutionEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'wait_move_completion':
         return <WaitMovementCompletionEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'manage_event_reappearance':
@@ -66,6 +81,7 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'manage_dex':
       case 'set_active_dex':
       case 'give_badge':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'manage_access_save_menu':
         return <ManageAccessSaveMenuEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'open_save_menu':
@@ -76,26 +92,35 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'open_scene':
       case 'open_shop':
       case 'open_custom_scene':
+        return <DefaultEditor ref={handleCloseRef} />;
+      case 'call_scene_bestiary':
+        return <CallSceneBestiaryEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'manage_access_main_menu':
         return <ManageAccessMainMenuEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'trigger_game_over':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'return_to_title_screen':
         return <ReturnToTitleScreenEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'open_creature_shop':
-      case 'start_quest':
       case 'display_hidden_objective':
       case 'validate_quest_objectives':
       case 'display_quest_progress':
-      case 'complete_quest':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'play_sound':
-      case 'stop_current_sound':
+        return <PlaySoundEditor commandId={commandId} event={event} ref={handleCloseRef} />;
+      case 'stop_sounds':
+        return <StopSoundsEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'change_default_sound':
+        return <DefaultEditor ref={handleCloseRef} />;
       case 'memorize_background_sounds':
+        return <MemorizeBackgroundSoundsEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'restore_background_sounds':
+        return <RestoreBackgroundSoundsEditor commandId={commandId} event={event} ref={handleCloseRef} />;
+      case 'show_screen_animation':
+        return <ShowScreenAnimationEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'play_creature_cry':
       case 'change_screen_tone':
       case 'display_animation':
-      case 'display_screen_animation':
       case 'display_emotion':
       case 'manage_image':
       case 'manage_camera':
@@ -105,6 +130,12 @@ export const CommandEditorOverlay = defineEditorOverlay<CommandEditorAndDeletion
       case 'manage_map_panorama':
       case 'change_battle_background':
         return <DefaultEditor ref={handleCloseRef} />;
+      case 'start_quest':
+        return <StartQuestEditor commandId={commandId} event={event} ref={handleCloseRef} />;
+      case 'complete_quest':
+        return <CompleteQuestEditor commandId={commandId} event={event} ref={handleCloseRef} />;
+      case 'fail_quest':
+        return <FailQuestEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'insert_script':
         return <InsertScriptEditor commandId={commandId} event={event} ref={handleCloseRef} />;
       case 'start':
