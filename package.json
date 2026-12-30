@@ -69,6 +69,10 @@
     "ja": {
       "suffix": "Japanese",
       "active": false
+    },
+    "sv": {
+      "suffix": "Svenska",
+      "active": true
     }
   },
   "scripts": {
