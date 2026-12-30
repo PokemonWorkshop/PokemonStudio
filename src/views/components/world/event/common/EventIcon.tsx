@@ -137,6 +137,8 @@ export const IconsFromCommand: Record<StudioEventCommandType, EventIconData> = {
   open_shop: { icon: <GameInterfacesIcon />, color: 'topazDark' },
   open_custom_scene: { icon: <GameInterfacesIcon />, color: 'topazDark' },
   call_scene_bestiary: { icon: <GameInterfacesIcon />, color: 'topazDark' },
+  call_scene_mystery_gift: { icon: <GameInterfacesIcon />, color: 'topazDark' },
+  call_scene_trainer_card: { icon: <GameInterfacesIcon />, color: 'topazDark' },
   manage_access_main_menu: { icon: <GameInterfacesIcon />, color: 'topazDark' },
   trigger_game_over: { icon: <GameInterfacesIcon />, color: 'topazDark' },
   return_to_title_screen: { icon: <GameInterfacesIcon />, color: 'topazDark' },
