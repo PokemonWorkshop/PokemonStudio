@@ -1934,7 +1934,7 @@
   "event_command_open_shop": "Open the shop",
   "event_command_open_custom_scene": "Open a custom interface",
   "event_command_call_scene_bestiary": "Open Pokédex",
-  "event_command_call_scene_mystery_gift": "Open Mystery Gift",
+  "event_command_call_scene_mystery_gift": "Open Mystery Gifts",
   "event_command_call_scene_trainer_card": "Open Player Information",
   "event_command_bestiary_mode": "Mode",
   "event_command_bestiary_mode_browse": "Browse Pokédex",

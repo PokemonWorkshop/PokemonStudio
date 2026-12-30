@@ -1934,7 +1934,7 @@
   "event_command_open_shop": "Ouvrir un magasin",
   "event_command_open_custom_scene": "Appeler une interface personnalisée",
   "event_command_call_scene_bestiary": "Ouvrir le Pokédex",
-  "event_command_call_scene_mystery_gift": "Ouvrir le menu Cadeau Mystère",
+  "event_command_call_scene_mystery_gift": "Ouvrir les Cadeaux Mystères",
   "event_command_call_scene_trainer_card": "Ouvrir la carte de dresseur",
   "event_command_bestiary_mode": "Mode",
   "event_command_bestiary_mode_browse": "Parcourir le Pokédex",

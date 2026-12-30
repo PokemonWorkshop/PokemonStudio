@@ -56,11 +56,11 @@ From top to bottom, the node's body holds:
 1. Mode
 2. Pokédex (Browse mode), or Pokémon then Form (Show entry mode)
 
-## Open Mystery Gift
+## Open Mystery Gifts
 
-Open Mystery Gift lets users open the Mystery Gift menu.
+Open Mystery Gifts lets users open the Mystery Gift menu.
 
-Open Mystery Gift has no parameters, and its node has no body.
+Open Mystery Gifts has no parameters, and its node has no body.
 
 ## Open Player Information
 
