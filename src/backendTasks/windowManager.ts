@@ -219,7 +219,7 @@ class WindowManager {
       autoHideMenuBar: process.platform === 'linux',
       webPreferences: {
         contextIsolation: true,
-        preload: join(__dirname, 'preload.js'),
+        preload: join(__dirname, 'preload.cjs'),
       },
       backgroundColor: 'rgb(29, 28, 34)',
     };
